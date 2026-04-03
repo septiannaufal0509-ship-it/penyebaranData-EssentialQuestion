@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essential Questions - Jangkauan &amp; Simpangan Rata-rata</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;family=Merriweather:wght@700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body { font-family: 'Poppins', sans-serif; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .animate-in { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+    .animate-left { animation: slideInLeft 0.8s ease-out forwards; opacity: 0; }
+    .animate-right { animation: slideInRight 0.8s ease-out forwards; opacity: 0; }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    .eq-card { transition: all 0.3s ease; }
+    .eq-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+
+    .accent-line {
+      width: 60px;
+      height: 4px;
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+
+    .glow-text {
+      background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .insight-box {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .insight-box::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .insight-box:hover::before {
+      width: 8px;
+    }
+
+    .serabi-icon {
+      display: inline-block;
+      font-size: 2.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Header -->
+   <header class="sticky top-0 z-40 backdrop-blur-md" style="background: rgba(255, 255, 255, 0.8); border-bottom: 1px solid #E0E0E0;">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg flex items-center justify-center text-xl" style="background: linear-gradient(135deg, #FF6B6B, #FF8E72);">
+       🍘
+      </div>
+      <div>
+       <p id="nav-title" class="font-bold text-sm" style="color: #2C3E50; font-family: 'Merriweather', serif;">Essential Questions</p>
+       <p class="text-xs" style="color: #7F8C8D;">Jangkauan &amp; Simpangan Rata-rata</p>
+      </div>
+     </div>
+     <nav class="hidden md:flex gap-6"><button onclick="scrollTo('hero')" class="text-xs font-semibold" style="color: #34495E; transition: color 0.3s;" onmouseover="this.style.color='#FF6B6B'" onmouseout="this.style.color='#34495E'">Beranda</button> <button onclick="scrollTo('eq')" class="text-xs font-semibold" style="color: #34495E; transition: color 0.3s;" onmouseover="this.style.color='#FF6B6B'" onmouseout="this.style.color='#34495E'">Pertanyaan</button> <button onclick="scrollTo('why')" class="text-xs font-semibold" style="color: #34495E; transition: color 0.3s;" onmouseover="this.style.color='#FF6B6B'" onmouseout="this.style.color='#34495E'">Mengapa</button>
+     </nav>
+    </div>
+   </header><!-- Hero Section -->
+   <section id="hero" class="px-4 py-20" style="background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="animate-in delay-1">
+      <div class="serabi-icon">
+       🍘
+      </div>
+      <h1 id="hero-title" class="text-4xl md:text-5xl font-black mt-4 mb-3" style="font-family: 'Merriweather', serif; color: #2C3E50;">Essential Questions</h1>
+      <p id="hero-subtitle" class="text-lg font-semibold mb-4" style="color: #FF6B6B;">Jangkauan &amp; Simpangan Rata-rata</p>
+      <div class="accent-line" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4);"></div>
+     </div>
+     <p class="animate-in delay-2 text-base md:text-lg leading-relaxed mt-8 max-w-2xl mx-auto" style="color: #5D6D7B;">Temukan pertanyaan-pertanyaan penting yang akan membuat kamu memahami bagaimana <strong>Jangkauan</strong> dan <strong>Simpangan Rata-rata</strong> membantu menganalisis data penjualan Serabi Ngampin secara mendalam.</p><button onclick="scrollTo('eq')" class="animate-in delay-3 mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white transition-all" style="background: linear-gradient(135deg, #FF6B6B, #FF8E72);"> Mulai Eksplorasi <i data-lucide="arrow-down" style="width:18px;height:18px;"></i> </button>
+    </div>
+   </section><!-- Essential Questions Section -->
+   <section id="eq" class="px-4 py-20" style="background: white;">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-black mb-2" style="font-family: 'Merriweather', serif; color: #2C3E50;">Pertanyaan Esensial</h2>
+      <div class="accent-line" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4);"></div>
+      <p class="text-sm mt-4" style="color: #7F8C8D;">Tiga pertanyaan besar yang akan memandu pembelajaran kamu</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- EQ 1 -->
+      <div class="eq-card animate-left delay-1 rounded-2xl p-8 border-2" style="background: linear-gradient(135deg, #FFF5F7, #FFFFFF); border-color: #FFE0E6;">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-4 mx-auto" style="background: linear-gradient(135deg, #FF6B6B, #FF8E72);">
+        📊
+       </div>
+       <p id="eq1" class="text-lg font-bold text-center mb-4" style="color: #2C3E50;">Bagaimana cara mengetahui jangkauan dan simpangan rata-rata penjualan Serabi Ngampin?</p>
+       <div class="insight-box rounded-lg p-4 mt-4" style="background: #FFF0F3; border-left-color: #FF6B6B;">
+        <p class="text-xs leading-relaxed" style="color: #5D6D7B;"><strong>Petunjuk:</strong> Jangkauan adalah selisih antara penjualan tertinggi dan terendah. Simpangan rata-rata adalah seberapa jauh data menyimpang dari rata-ratanya. Keduanya adalah alat untuk memahami penyebaran data.</p>
+       </div>
+      </div><!-- EQ 2 -->
+      <div class="eq-card animate-in delay-2 rounded-2xl p-8 border-2" style="background: linear-gradient(135deg, #FFF8E1, #FFFFFF); border-color: #FFE082;">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-4 mx-auto" style="background: linear-gradient(135deg, #FFB74D, #FFA726);">
+        💡
+       </div>
+       <p id="eq2" class="text-lg font-bold text-center mb-4" style="color: #2C3E50;">Mengapa penyebaran data penting dalam kegiatan penjualan?</p>
+       <div class="insight-box rounded-lg p-4 mt-4" style="background: #FFFAF0; border-left-color: #FFB74D;">
+        <p class="text-xs leading-relaxed" style="color: #5D6D7B;"><strong>Petunjuk:</strong> Penyebaran data menunjukkan stabilitas penjualan. Data yang stabil (simpangan kecil) berarti penjualan konsisten. Data yang tersebar (simpangan besar) berarti penjualan berfluktuasi. Ini penting untuk perencanaan bisnis.</p>
+       </div>
+      </div><!-- EQ 3 -->
+      <div class="eq-card animate-right delay-3 rounded-2xl p-8 border-2" style="background: linear-gradient(135deg, #E0F7FA, #FFFFFF); border-color: #80DEEA;">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-4 mx-auto" style="background: linear-gradient(135deg, #4ECDC4, #26A69A);">
+        🎯
+       </div>
+       <p id="eq3" class="text-lg font-bold text-center mb-4" style="color: #2C3E50;">Bagaimana matematika membantu pedagang Serabi Ngampin dalam menganalisis penjualan?</p>
+       <div class="insight-box rounded-lg p-4 mt-4" style="background: #E0F9F8; border-left-color: #4ECDC4;">
+        <p class="text-xs leading-relaxed" style="color: #5D6D7B;"><strong>Petunjuk:</strong> Dengan matematika, pedagang bisa mengidentifikasi pola penjualan, memprediksi permintaan, menentukan strategi produksi, dan membuat keputusan bisnis yang lebih baik berdasarkan data nyata.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Why It Matters Section -->
+   <section id="why" class="px-4 py-20" style="background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-black mb-2" style="font-family: 'Merriweather', serif; color: #2C3E50;">Mengapa Ini Penting?</h2>
+      <div class="accent-line" style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4);"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8"><!-- Card 1 -->
+      <div class="animate-left delay-1 rounded-2xl p-8 border-l-4" style="background: white; border-color: #FF6B6B; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+       <div class="flex items-start gap-4">
+        <div class="text-3xl">
+         📈
+        </div>
+        <div>
+         <h3 class="text-lg font-bold mb-2" style="color: #2C3E50;">Memahami Pola Bisnis</h3>
+         <p class="text-sm leading-relaxed" style="color: #5D6D7B;">Dengan menganalisis jangkauan dan simpangan rata-rata, pedagang bisa melihat apakah penjualan mereka stabil atau berfluktuasi. Ini membantu dalam perencanaan inventori dan strategi pemasaran.</p>
+        </div>
+       </div>
+      </div><!-- Card 2 -->
+      <div class="animate-right delay-1 rounded-2xl p-8 border-l-4" style="background: white; border-color: #FFB74D; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+       <div class="flex items-start gap-4">
+        <div class="text-3xl">
+         🎯
+        </div>
+        <div>
+         <h3 class="text-lg font-bold mb-2" style="color: #2C3E50;">Membuat Keputusan Lebih Baik</h3>
+         <p class="text-sm leading-relaxed" style="color: #5D6D7B;">Data yang teranalisis dengan baik memberikan wawasan mendalam. Pedagang bisa menentukan berapa banyak serabi yang perlu diproduksi, kapan harus menambah promosi, atau mengidentifikasi waktu penjualan paling menguntungkan.</p>
+        </div>
+       </div>
+      </div><!-- Card 3 -->
+      <div class="animate-left delay-2 rounded-2xl p-8 border-l-4" style="background: white; border-color: #4ECDC4; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+       <div class="flex items-start gap-4">
+        <div class="text-3xl">
+         🌍
+        </div>
+        <div>
+         <h3 class="text-lg font-bold mb-2" style="color: #2C3E50;">Etnomatematika dalam Kehidupan</h3>
+         <p class="text-sm leading-relaxed" style="color: #5D6D7B;">Ini adalah contoh nyata bagaimana matematika ada di sekitar kita, bahkan dalam praktik bisnis tradisional. Matematika bukan hanya teori di buku, tetapi alat praktis untuk meningkatkan bisnis.</p>
+        </div>
+       </div>
+      </div><!-- Card 4 -->
+      <div class="animate-right delay-2 rounded-2xl p-8 border-l-4" style="background: white; border-color: #9C27B0; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+       <div class="flex items-start gap-4">
+        <div class="text-3xl">
+         💪
+        </div>
+        <div>
+         <h3 class="text-lg font-bold mb-2" style="color: #2C3E50;">Mengembangkan Keterampilan Analisis</h3>
+         <p class="text-sm leading-relaxed" style="color: #5D6D7B;">Belajar menganalisis data adalah keterampilan penting di era digital. Kemampuan ini berguna di banyak bidang, dari bisnis, penelitian, hingga teknologi informasi.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Reflection Section -->
+   <section class="px-4 py-20" style="background: linear-gradient(135deg, #FF6B6B, #FF8E72); color: white;">
+    <div class="max-w-3xl mx-auto text-center animate-in">
+     <h2 class="text-3xl font-black mb-4" style="font-family: 'Merriweather', serif;">Refleksi Pembelajaran</h2>
+     <div class="accent-line" style="background: rgba(255,255,255,0.3);"></div>
+     <p class="text-base leading-relaxed mt-6 opacity-95;">Sekarang kamu sudah memahami pertanyaan-pertanyaan esensial tentang jangkauan dan simpangan rata-rata. Pertanyaan ini akan membimbing kamu dalam mempelajari konsep-konsep statistik yang lebih dalam. Ingat, matematika adalah alat untuk memahami dunia nyata di sekitar kita. 🍘✨</p>
+    </div>
+   </section><!-- Footer -->
+   <footer class="px-4 py-8 text-center" style="background: white; border-top: 1px solid #E0E0E0;">
+    <p class="text-xs font-semibold" style="color: #7F8C8D;">🍘 Essential Questions • Jangkauan &amp; Simpangan Rata-rata • Matematika SMP Kelas 8</p>
+   </footer>
+  </div>
+  <script>
+   const defaultConfig = {
+     main_title: "Essential Questions",
+     subtitle: "Jangkauan & Simpangan Rata-rata",
+     eq1_text: "Bagaimana cara mengetahui jangkauan dan simpangan rata-rata penjualan Serabi Ngampin?",
+     eq2_text: "Mengapa penyebaran data penting dalam kegiatan penjualan?",
+     eq3_text: "Bagaimana matematika membantu pedagang Serabi Ngampin dalam menganalisis penjualan?",
+     background_color: "#F8F9FA",
+     text_color: "#2C3E50",
+     primary_action: "#FF6B6B",
+     secondary_action: "#4ECDC4",
+     font_family: "Poppins",
+     font_size: 16
+   };
+
+   function applyConfig(config) {
+     const c = { ...defaultConfig, ...config };
+     const fontStack = `${c.font_family}, Poppins, sans-serif`;
+
+     document.getElementById('hero-title').textContent = c.main_title;
+     document.getElementById('hero-subtitle').textContent = c.subtitle;
+     document.getElementById('nav-title').textContent = c.main_title;
+     
+     document.getElementById('eq1').textContent = c.eq1_text;
+     document.getElementById('eq2').textContent = c.eq2_text;
+     document.getElementById('eq3').textContent = c.eq3_text;
+
+     document.body.style.fontFamily = fontStack;
+     document.body.style.fontSize = c.font_size + 'px';
+     document.getElementById('app-wrapper').style.background = c.background_color;
+
+     document.querySelectorAll('h1, h2, h3').forEach(el => {
+       el.style.color = c.text_color;
+     });
+   }
+
+   window.elementSdk.init({
+     defaultConfig,
+     onConfigChange: async (config) => applyConfig(config),
+     mapToCapabilities: (config) => ({
+       recolorables: [
+         { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+         { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } },
+         { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+         { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } }
+       ],
+       borderables: [],
+       fontEditable: {
+         get: () => config.font_family || defaultConfig.font_family,
+         set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+       },
+       fontSizeable: {
+         get: () => config.font_size || defaultConfig.font_size,
+         set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+       }
+     }),
+     mapToEditPanelValues: (config) => new Map([
+       ["main_title", config.main_title || defaultConfig.main_title],
+       ["subtitle", config.subtitle || defaultConfig.subtitle],
+       ["eq1_text", config.eq1_text || defaultConfig.eq1_text],
+       ["eq2_text", config.eq2_text || defaultConfig.eq2_text],
+       ["eq3_text", config.eq3_text || defaultConfig.eq3_text]
+     ])
+   });
+
+   function scrollTo(section) {
+     document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
+   }
+
+   lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e68cfd18253ff78',t:'MTc3NTIyNzA1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
